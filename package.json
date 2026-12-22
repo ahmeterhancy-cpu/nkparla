@@ -1,0 +1,16 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite",
+        "serve": "php -d opcache.enable_cli=1 -d opcache.jit=disable -d max_execution_time=180 -S 127.0.0.1:8151 -t public vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php",
+        "start": "concurrently -k -n serve,vite -c \"#1c1c1c,#c8a96a\" \"npm run serve\" \"vite\""
+    },
+    "devDependencies": {
+        "concurrently": "^10.0.3",
+        "laravel-vite-plugin": "^3.1",
+        "vite": "^8.0.0"
+    }
+}

@@ -1,0 +1,177 @@
+/*
+ * PARLA NK — temel jetonlar
+ *
+ * DÜZEN: PressMart (presslayouts.com, home-2) referans alındı — üst şerit,
+ * arama çubuklu başlık, renkli menü bandı, kategori daireleri, sekmeli
+ * ürün ızgarası, özellik şeridi, açık gri alt bilgi, mobil alt menü.
+ *
+ * RENK: PARLA NK logosunun altın gradyanından ölçüldü (açık #DFC27E →
+ * orta #C4A664 → koyu #A38A50, ton 41°). Koyu tonlar aynı tonda,
+ * yalnız açıklık düşürülerek okunaklı hâle getirildi. Referansta yeşil nerede kullanılıyorsa
+ * burada --vurgu kullanılır. Tek jeton değişirse bütün site değişir.
+ *
+ * KONTRAST — beyaz zemin üzerinde ölçülen oranlar:
+ *   #C4A664  2.34:1   yalnız dekor (logo altını) — METİN OLMAZ
+ *   #7F6A3D  5.21:1   --vurgu: bant, düğme zemini (üstünde beyaz yazı)
+ *   #61512E  7.71:1   --vurgu-koyu: bant içindeki koyu blok, hover
+ *   #705D33  6.36:1   --gold-ink: altın renkli metin
+ */
+
+:root {
+    /* Yüzeyler — referanstaki beyaz + #f8f8f8 gri ikilisi */
+    --paper: #ffffff;
+    --paper-alt: #f8f8f8;
+    --paper-sunken: #f2f0ec;
+
+    /* Metin — referans: gövde #545454, başlık #212121 */
+    --ink: #212121;
+    --ink-soft: #545454;
+    --ink-faint: #767676;    /* 4.54:1 — küçük metinde sınır */
+
+    /* Çizgi — referans: #e9e9e9 */
+    --line: #e9e9e9;
+    --line-strong: #d6d6d6;
+
+    /* Marka vurgusu (referanstaki yeşilin yerine) */
+    --vurgu: #7f6a3d;
+    --vurgu-koyu: #61512e;
+    --vurgu-acik: #f7f1e4;
+
+    /* Altın — logodan ölçüldü */
+    --gold-light: #dfc27e;   /* logo gradyanının açık ucu — yalnız dekor */
+    --gold: #c4a664;         /* dekor: yıldız, çizgi, rozet zemini. METİN DEĞİL. */
+    --gold-deep: #887244;
+    --gold-ink: #705d33;     /* altın metin rengi — okunaklı */
+    --gold-pale: #efe2be;
+    --gold-wash: #fbf7ec;
+
+    /* Rozetler — referans: indirim yeşil, öne çıkan turuncu */
+    --rozet-indirim: #2f6f4a;
+    --rozet-yeni: #c4a664;   /* üstünde koyu yazı (7.9:1) */
+
+    /* Durum */
+    --ok: #2f6f4a;
+    --warn: #9a6b12;
+    --danger: #a32b2b;
+
+    /* Ölçü */
+    --gutter: 20px;
+    --kap: 1300px;
+    /*
+     * Köşeler. Referans keskin köşeliydi; müşteri "çok köşeli" buldu.
+     * Bütün yuvarlatmalar koseler.css'te bu üç jetona bağlı.
+     */
+    --radius: 12px;          /* kart, görsel, kutu */
+    --radius-kucuk: 8px;     /* düğme, girdi, seçenek */
+    --radius-hap: 999px;     /* rozet, sayaç, küçük etiket */
+    --measure: 68ch;
+    --golge: 0 4px 18px rgba(0, 0, 0, 0.08);
+
+    /* Yazı */
+    --font: 'Poppins', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    --font-vurgu: 'Cormorant Garamond', Georgia, serif;
+
+    /* Geriye dönük adlar */
+    --tracking-wide: 0.06em;
+    --tracking-wider: 0.1em;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    /*
+     * overflow-x: clip — hidden DEĞİL.
+     * hidden, html/body'yi kaydırma kabı yapıp tüm position:sticky'yi
+     * sessizce bozar.
+     */
+    overflow-x: clip;
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font);
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0;
+}
+
+img,
+picture,
+video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--vurgu);
+    outline-offset: 2px;
+}
+
+/* Ekran okuyucuya açık, gözden gizli */
+.gorunmez {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Çizgi ikonlar (resources/views/vitrin/parca/ikon.blade.php) */
+.ikon {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: middle;
+}
+
+/*
+ * IZGARA KURALI: fr kolonlari daima minmax(0, Nfr).
+ *
+ * Duz "1fr" aslinda minmax(auto, 1fr): kolon, icindeki ogenin en kucuk
+ * icerik genisliginin altina inemez. Mobilde sepet ozeti ve satirlari
+ * bu yuzden ekrandan 9px tasiyordu. Ustelik html { overflow-x: clip }
+ * tasan kismi sessizce kirptigi icin kaydirma cubugu da cikmiyor —
+ * scrollWidth olcumu tasmayi GORMUYOR, icerik kenarda kesik kaliyor.
+ */

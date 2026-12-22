@@ -1,0 +1,67 @@
+# Demo fotoğraflar
+
+Yalnız DemoSeeder içindir; PARLA NK ürünleri değildir. Kaynak: Unsplash (Unsplash Lisansı: ücretsiz, ticari kullanım serbest).
+
+Dosya | Unsplash fotoğraf kimliği
+---|---
+navy-0.jpg | https://unsplash.com/photos/1617137984095-74e4e5e3613f
+black-3.jpg | https://unsplash.com/photos/1617113930975-f9c7243ae527
+navy-9.jpg | https://unsplash.com/photos/1613181013804-1dcba09e6a9d
+navy-12.jpg | https://unsplash.com/photos/1534030347209-467a5b0ad3e6
+black-5.jpg | https://unsplash.com/photos/1676377630356-d8e7acd02ead
+black-9.jpg | https://unsplash.com/photos/1594760136382-0c07cc163715
+tux-4.jpg | https://unsplash.com/photos/1522968439036-e6338d0ed84f
+tux-11.jpg | https://unsplash.com/photos/1748914451679-4c996574a75f
+groom-1.jpg | https://unsplash.com/photos/1548454782-15b189d129ab
+groom-2.jpg | https://unsplash.com/photos/1604531826248-f0eca8eeb896
+shirt-2.jpg | https://unsplash.com/photos/1621072156002-e2fccdc0b176
+shirt-3.jpg | https://unsplash.com/photos/1529284607059-de6f2f0e661f
+shirt-6.jpg | https://unsplash.com/photos/1602810319428-019690571b5b
+shirt-7.jpg | https://unsplash.com/photos/1602810316498-ab67cf68c8e1
+knit-10.jpg | https://unsplash.com/photos/1672306922100-d8f81ccdbd05
+knit-11.jpg | https://unsplash.com/photos/1711024536430-621af5ddcb67
+chino-3.jpg | https://unsplash.com/photos/1678274342617-09c13eefab9f
+chino-5.jpg | https://unsplash.com/photos/1781145611612-98a564fcc648
+chino-0.jpg | https://unsplash.com/photos/1473966968600-fa801b869a1a
+tie-0.jpg | https://unsplash.com/photos/1779630389516-334d96704c83
+tie-5.jpg | https://unsplash.com/photos/1779630632564-53ab9496c74d
+tux-0.jpg | https://unsplash.com/photos/1610599905000-a8093ff22a55
+tux-1.jpg | https://unsplash.com/photos/1675697993716-59a93293792e
+shoes-0.jpg | https://unsplash.com/photos/1668069226492-508742b03147
+shoes-3.jpg | https://unsplash.com/photos/1603191659812-ee978eeeef76
+loafer-0.jpg | https://unsplash.com/photos/1616406432452-07bc5938759d
+loafer-8.jpg | https://unsplash.com/photos/1661332445185-6e2ca6754fc4
+black-0.jpg | https://unsplash.com/photos/1617127365659-c47fa864d8bc
+navy-2.jpg | https://unsplash.com/photos/1593030103066-0093718efeb9
+knit-7.jpg | https://unsplash.com/photos/1656166192672-1fa01c14885f
+knit-0.jpg | https://unsplash.com/photos/1610901157620-340856d0a50f
+knit-2.jpg | https://unsplash.com/photos/1597143720583-bbbf44a6677d
+shoes-4.jpg | https://unsplash.com/photos/1641893843833-a006778dc00b
+loafer-7.jpg | https://unsplash.com/photos/1556004583-d2aaffbba592
+school-13.jpg | https://unsplash.com/photos/1791034347243-a05ea4294753
+school-5.jpg | https://unsplash.com/photos/1632232963035-bc14755747c9
+school-2.jpg | https://unsplash.com/photos/1706117386176-e0eab81b9abc
+school-3.jpg | https://unsplash.com/photos/1698992939360-7a413b5419ce
+teen-3.jpg | https://unsplash.com/photos/1736939623999-c7921bf28fd2
+teen-7.jpg | https://unsplash.com/photos/1517598024396-46c53fb391a1
+teen-13.jpg | https://unsplash.com/photos/1786053309089-afb97f97fd3f
+teen-8.jpg | https://unsplash.com/photos/1793984668491-a3e089546cd8
+school-0.jpg | https://unsplash.com/photos/1519238263530-99bdd11df2ea
+bag-2.jpg | https://unsplash.com/photos/1581605405669-fcdf81165afa
+bag-3.jpg | https://unsplash.com/photos/1778838027827-a24dc985b0c9
+bag-5.jpg | https://unsplash.com/photos/1726726192148-af52008ff663
+dress-0.jpg | https://unsplash.com/photos/1652501025921-01c65e754b68
+dress-4.jpg | https://unsplash.com/photos/1652501400422-947c737ec616
+dress-5.jpg | https://unsplash.com/photos/1652501089372-98938d79006e
+dress-2.jpg | https://unsplash.com/photos/1652501060301-a271a3492d95
+dress-3.jpg | https://unsplash.com/photos/1652501110379-791d8adc753f
+dress-6.jpg | https://unsplash.com/photos/1652501099310-35cc40f22868
+boy-5.jpg | https://unsplash.com/photos/1760328249114-9010f6065b33
+boy-4.jpg | https://unsplash.com/photos/1778166072550-a39e409d5dcf
+boy-9.jpg | https://unsplash.com/photos/1796856924709-01554b62ea7e
+boy-2.jpg | https://unsplash.com/photos/1705643542630-3530b68b1b69
+dress-8.jpg | https://unsplash.com/photos/1768766928448-079971dcd07b
+hero-groom-6.jpg | https://unsplash.com/photos/1694394181749-50dcca5463d7
+hero-bag-0.jpg | https://unsplash.com/photos/1594608661623-aa0bd3a69d98
+hero-dress-8.jpg | https://unsplash.com/photos/1768766928448-079971dcd07b
+genis-tie-3.jpg | https://unsplash.com/photos/1783287979101-bba706379eec
