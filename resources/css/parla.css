@@ -520,3 +520,57 @@ body.ana-koyu .giris-ic { max-width: 1434px; }
 
 /* WhatsApp düğmesi sağ alttaki notun üstüne binmesin */
 @media (min-width: 761px) and (max-width: 1700px) { .giris-not { margin-right: 64px; } }
+
+/* ------------------------------------------------------------------ */
+/* Koyu alt bilgi                                                       */
+/* ------------------------------------------------------------------ */
+
+.alt-koyu { margin-top: 72px; background: #0c0c0e; color: rgba(255, 255, 255, .78); }
+.alt-koyu .alt-ana { background: transparent; padding-block: 72px 0; }
+.alt-koyu .alt-izgara {
+    max-width: 1434px; margin-inline: auto;
+    grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 48px;
+    padding-inline: clamp(20px, 4vw, 40px);
+}
+.alt-koyu h3 {
+    margin: 0 0 22px; font-family: var(--font); font-size: 16px; font-weight: 600;
+    letter-spacing: 0; text-transform: none; color: #fff;
+}
+.alt-koyu li + li { margin-top: 12px; }
+.alt-koyu a, .alt-koyu address { font-size: 15px; font-style: normal; color: rgba(255, 255, 255, .78); text-decoration: none; }
+.alt-koyu .alt-ana a:hover { color: #c9a978; }
+.alt-koyu .alt-marka-yazi {
+    display: inline-block; margin-bottom: 22px;
+    font-family: var(--font-baslik); font-weight: 500; font-size: 36px; line-height: 1; letter-spacing: .26em; color: #fff;
+}
+.alt-koyu .alt-marka-yazi i { font-style: normal; font-size: .8em; letter-spacing: 0; margin-inline: .12em; color: #d9b45b; }
+.alt-koyu .alt-marka p { margin: 0 0 22px; max-width: 460px; font-size: 16px; line-height: 1.65; color: rgba(255, 255, 255, .85); }
+.alt-koyu .alt-marka .alt-slogan {
+    font-family: var(--font-baslik); font-style: italic; font-size: 28px; line-height: 1.2; color: #c9a978;
+}
+.alt-koyu .alt-iletisim li { display: block; }
+
+.alt-koyu .alt-kunye-ic {
+    max-width: 1434px; margin: 64px auto 0; padding: 26px clamp(20px, 4vw, 40px) 30px;
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px;
+    font-size: 14px; color: rgba(255, 255, 255, .7);
+}
+.alt-koyu .alt-imza { font-size: 12px; color: rgba(255, 255, 255, .45); }
+.alt-koyu .alt-imza a { font-size: 12px; color: rgba(255, 255, 255, .6); text-decoration: underline; }
+.alt-koyu .alt-odeme { display: inline-flex; flex-wrap: wrap; gap: 10px; }
+.alt-koyu .alt-odeme b {
+    display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px;
+    font-size: 12px; font-weight: 700; color: #fff;
+    background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); border-radius: 3px;
+}
+
+@media (max-width: 991px) {
+    .alt-koyu .alt-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
+    .alt-koyu .alt-marka { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+    .alt-koyu .alt-izgara { grid-template-columns: minmax(0, 1fr); }
+    .alt-koyu .alt-ana { padding-top: 48px; }
+}
+@media (min-width: 761px) and (max-width: 1700px) { .alt-koyu .alt-odeme { margin-right: 72px; } }

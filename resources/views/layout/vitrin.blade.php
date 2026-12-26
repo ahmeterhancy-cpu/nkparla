@@ -169,31 +169,22 @@
         @yield('icerik')
     </main>
 
-    <footer class="alt">
+    <footer class="alt alt-koyu">
         <div class="alt-ana">
             <div class="kap alt-izgara">
                 <div class="alt-marka">
-                    <img src="{{ asset('img/parla-logo.png') }}" alt="{{ config('shop.ad') }}" width="170" height="94" loading="lazy">
+                    <a class="alt-marka-yazi" href="{{ url('/') }}" aria-label="{{ config('shop.ad') }} ana sayfa">NK <i>✦</i> PARLA</a>
                     <p>Takım elbise, damatlık, okul kıyafeti ve çocuk giyimde mağazamızda deneyin ya da internetten sipariş verin; kargo ile kapınıza gelsin.</p>
-                    <ul class="alt-iletisim">
-                        <li>@include('vitrin.parca.ikon', ['ad' => 'konum']) <address>{{ config('shop.satici.adres') }}</address></li>
-                        @if (config('shop.satici.telefon'))
-                            <li>@include('vitrin.parca.ikon', ['ad' => 'telefon']) <a href="tel:{{ preg_replace('/[^0-9+]/', '', config('shop.satici.telefon')) }}">{{ config('shop.satici.telefon') }}</a></li>
-                        @endif
-                        @if (config('shop.satici.eposta'))
-                            <li>@include('vitrin.parca.ikon', ['ad' => 'eposta']) <a href="mailto:{{ config('shop.satici.eposta') }}">{{ config('shop.satici.eposta') }}</a></li>
-                        @endif
-                    </ul>
+                    <p class="alt-slogan">Her Özel Anda Parla.</p>
                 </div>
 
                 <div>
-                    <h3>Alışveriş</h3>
+                    <h3>Koleksiyonlar</h3>
                     <ul>
                         <li><a href="{{ url('/koleksiyonlar') }}">Tüm Ürünler</a></li>
-                        @foreach ($menuKategorileri->take(4) as $kat)
+                        @foreach ($menuKategorileri->take(8) as $kat)
                             <li><a href="{{ route('catalog.category', $kat->slug) }}">{{ $kat->name }}</a></li>
                         @endforeach
-                        <li><a href="{{ url('/ara') }}">Ürün Ara</a></li>
                     </ul>
                 </div>
 
@@ -203,44 +194,43 @@
                         @foreach ($menuler['alt-yardim'] as $bag)
                             <li><a href="{{ $bag['adres'] }}" @if ($bag['yeni_sekme']) target="_blank" rel="noopener" @endif>{{ $bag['etiket'] }}</a></li>
                         @endforeach
-                    </ul>
-                </div>
-
-                <div>
-                    <h3>Yasal</h3>
-                    <ul>
                         <li><a href="{{ url('/sayfa/on-bilgilendirme') }}">Ön Bilgilendirme Formu</a></li>
                         <li><a href="{{ url('/sayfa/mesafeli-satis') }}">Mesafeli Satış Sözleşmesi</a></li>
                         <li><a href="{{ url('/sayfa/kvkk') }}">KVKK Aydınlatma Metni</a></li>
                         <li><a href="{{ url('/sayfa/cerez') }}">Çerez Politikası</a></li>
+                        <li><a href="{{ auth()->check() ? route('account.index') : route('login') }}">{{ auth()->check() ? 'Hesabım' : 'Giriş Yap / Üye Ol' }}</a></li>
                     </ul>
                 </div>
 
                 <div>
-                    <h3>Hesabım</h3>
-                    <ul>
-                        <li><a href="{{ route('account.index') }}">Hesabım</a></li>
-                        <li><a href="{{ url('/sepet') }}">Sepetim</a></li>
-                        @guest
-                            <li><a href="{{ route('login') }}">Giriş Yap</a></li>
-                            <li><a href="{{ route('register') }}">Üye Ol</a></li>
-                        @endguest
+                    <h3>İletişim</h3>
+                    <ul class="alt-iletisim">
+                        <li><address>{{ config('shop.satici.adres') }}</address></li>
+                        @if (config('shop.satici.telefon'))
+                            <li><a href="tel:{{ preg_replace('/[^0-9+]/', '', config('shop.satici.telefon')) }}">{{ config('shop.satici.telefon') }}</a></li>
+                        @endif
+                        @if (config('shop.satici.eposta'))
+                            <li><a href="mailto:{{ config('shop.satici.eposta') }}">{{ config('shop.satici.eposta') }}</a></li>
+                        @endif
+                        @if (config('shop.sosyal.instagram'))
+                            <li><a href="https://instagram.com/{{ config('shop.sosyal.instagram') }}" rel="noopener noreferrer" target="_blank">Instagram @{{ config('shop.sosyal.instagram') }}</a></li>
+                        @endif
+                        @if ($waAlt = \App\Support\Iletisim::whatsappBaglanti())
+                            <li><a href="{{ $waAlt }}" rel="noopener noreferrer" target="_blank">WhatsApp</a></li>
+                        @endif
                     </ul>
                 </div>
             </div>
-        </div>
 
-        <div class="alt-kunye">
             <div class="kap alt-kunye-ic">
-                <span>&copy; {{ now()->year }} {{ config('shop.ad') }}</span>
+                <span>&copy; {{ now()->year }} {{ config('shop.ad') }} · {{ parse_url(config('app.url'), PHP_URL_HOST) ?: 'nkparla.com' }} · Tüm hakları saklıdır.</span>
                 <span class="alt-imza">
                     Web Site by
                     <a href="https://maysila.com/" rel="noopener" target="_blank">Maysila Digital Agency</a>
                     &amp; <a href="https://www.amesis.com.tr/" rel="noopener" target="_blank">Amesis 360</a>
                 </span>
-                <span class="alt-odeme">
-                    @include('vitrin.parca.ikon', ['ad' => 'kalkan'])
-                    Kredi ve banka kartıyla güvenli ödeme
+                <span class="alt-odeme" aria-label="Kredi ve banka kartıyla güvenli ödeme">
+                    <b>VISA</b><b>Mastercard</b><b>TROY</b><b>PayTR</b>
                 </span>
             </div>
         </div>
