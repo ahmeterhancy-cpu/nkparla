@@ -53,15 +53,16 @@ class BannerTest extends TestCase
             ->assertHasFormErrors(['baglanti']);
     }
 
-    public function test_panel_slayti_koleksiyon_slaytinin_yerini_alir(): void
+    public function test_panel_slayti_giris_bolumunun_yerini_alir(): void
     {
+        // Koleksiyon görseli artık slayt olmaz; slayt yoksa koyu giriş bölümü çizilir
         Collection::create(['name' => 'Yaz 26', 'is_active' => true, 'image' => 'vitrin/yaz.jpg']);
 
-        $this->get('/')->assertSee('Yeni koleksiyon');
+        $this->get('/')->assertSee('anda parla.', false)->assertDontSee('Yeni koleksiyon');
 
         Banner::create(['yer' => 'slayt', 'baslik' => 'Kampanya']);
 
-        $this->get('/')->assertSee('Kampanya')->assertDontSee('Yeni koleksiyon');
+        $this->get('/')->assertSee('Kampanya')->assertDontSee('anda parla.', false);
     }
 
     public function test_takvim_ve_aktiflik_uygulanir(): void
@@ -82,7 +83,7 @@ class BannerTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('Özel gününüze yakışan şıklık', false)          // marka slaytı
+            ->assertSee('anda parla.', false)          // koyu giriş bölümü
             ->assertDontSee('Kapınıza kadar', false)  // yedek geniş afiş yok
             ->assertDontSee('gün içinde iade', false);
     }

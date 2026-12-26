@@ -3,6 +3,11 @@
 @section('baslik', config('shop.ad') . ' | ' . (config('shop.slogan') ?: 'Takım Elbise, Damatlık ve Okul Kıyafetleri'))
 @section('aciklama', 'PARLA NK: takım elbise, damatlık, smokin, okul kıyafetleri, çocuk abiye ve aksesuar.')
 
+{{-- Koyu giriş bölümü varken başlık şeffaf ve açık renkli olur --}}
+@if ($bannerSlayt->isEmpty())
+    @section('govde_sinifi', 'ana-koyu')
+@endif
+
 @push('yapisal_veri')
     @include('vitrin.parca.jsonld', ['tur' => 'magaza'])
 @endpush
@@ -26,13 +31,7 @@
         'konum' => $b->metin_konumu,
     ];
 
-    $slaytListesi = $bannerSlayt->isNotEmpty()
-        ? $bannerSlayt->map($bannerBicim)->all()
-        : $slaytlar->map(fn ($k) => [
-            'ust' => 'Yeni koleksiyon', 'baslik' => $k->name, 'alt' => $k->description,
-            'dugme' => 'Alışverişe başla', 'adres' => route('collections.show', $k->slug), 'dis' => false,
-            'gorsel' => asset('storage/' . $k->image), 'konum' => 'sag',
-        ])->all();
+    $slaytListesi = $bannerSlayt->map($bannerBicim)->all();
 
     $afisListesi = $bannerAfis->isNotEmpty()
         ? $bannerAfis->map($bannerBicim)->all()
@@ -42,6 +41,10 @@
             'dugme' => 'Alışverişe başla', 'adres' => route('collections.show', $k->slug), 'dis' => false,
             'gorsel' => $k->image ? asset('storage/' . $k->image) : null, 'konum' => 'sol',
         ])->all();
+
+    // Giriş fotoğrafı: public/img/hero.jpg varsa kullanılır, yoksa koyu lacivert zemin.
+    $girisGorsel = is_file(public_path('img/hero.jpg')) ? asset('img/hero.jpg') . '?v=' . filemtime(public_path('img/hero.jpg')) : null;
+    $girisWa = \App\Support\Iletisim::whatsappBaglanti('Merhaba, PARLA NK mağazasında prova randevusu almak istiyorum.');
 
     // Geniş afiş yalnız panelden eklenirse görünür; yedek içerik yok.
     $genisListesi = $bannerGenis->map($bannerBicim)->all();
@@ -53,7 +56,30 @@
         <div class="kap" style="margin-top:20px"><p class="uyari">{{ session('bilgi') }}</p></div>
     @endif
 
-    {{-- 1. Slayt — panel slaytları; yoksa görselli koleksiyonlar; yoksa markanın kendi slaytı --}}
+    {{-- 1a. Giriş: panelden slayt eklenmediyse koyu karşılama bölümü. Fotoğraf: public/img/hero.jpg (yoksa koyu lacivert zemin) --}}
+    @if ($bannerSlayt->isEmpty())
+        <section class="giris" aria-label="Karşılama" @if ($girisGorsel) style="--giris-gorsel: url('{{ $girisGorsel }}')" @endif>
+            <div class="kap giris-ic">
+                <div class="giris-metin">
+                    <h1 class="giris-baslik">Her özel<br>anda parla.<span class="giris-yildiz" aria-hidden="true">✦</span></h1>
+                    <p class="giris-alt">
+                        Takım elbise, damatlık, smokin ve 2027 mezuniyet koleksiyonu.<br>
+                        Edirne’deki üç katlı mağazamızda, size özel provayla.
+                    </p>
+                    <div class="giris-dugmeler">
+                        <a class="giris-dugme giris-dugme-dolu" href="{{ url('/koleksiyonlar') }}">Koleksiyonu keşfet</a>
+                        <a class="giris-dugme giris-dugme-cizgi" href="{{ $girisWa ?: url('/iletisim') }}"
+                           @if ($girisWa) target="_blank" rel="noopener" @endif>Prova randevusu al</a>
+                    </div>
+                </div>
+                <p class="giris-not">
+                    <strong>3 kat</strong>
+                    Edirne’de, Saraçlar Caddesi’nde tek adres.
+                </p>
+            </div>
+        </section>
+    @else
+    {{-- 1b. Slayt — panelden eklenen slaytlar (varsa giriş bölümünün yerini alır) --}}
     <section class="slayt" aria-label="Öne çıkanlar" data-slayt>
         <div class="slayt-ray">
             @forelse ($slaytListesi as $slayt)
@@ -115,6 +141,7 @@
             </div>
         @endif
     </section>
+    @endif
 
     {{-- 2. Öne çıkanlar: kayan ürün şeridi --}}
     @php

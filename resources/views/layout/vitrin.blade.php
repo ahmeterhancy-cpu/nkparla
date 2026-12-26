@@ -20,9 +20,11 @@
 
     @stack('yapisal_veri')
 
+    {{-- Poppins ve Cormorant Garamond: derlemede indirilip kendi sunucumuzdan servis edilir --}}
+    {!! \Illuminate\Support\Facades\Vite::fonts() !!}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body id="ust">
+<body id="ust"@hasSection('govde_sinifi') class="@yield('govde_sinifi')"@endif>
     <a href="#icerik" class="gorunmez">İçeriğe atla</a>
 
     {{-- Perde açıkken siteyi gören tek kişi yönetici: unutulmasın diye uyarı --}}
@@ -98,9 +100,23 @@
 
             <a href="{{ url('/') }}" class="baslik-logo" aria-label="{{ config('shop.ad') }} ana sayfa">
                 <img src="{{ asset('img/parla-logo.png') }}" alt="{{ config('shop.ad') }}" width="130" height="72">
+                <span class="marka-yazi" aria-hidden="true">NK <i>✦</i> PARLA</span>
             </a>
 
             <div class="baslik-ikonlar">
+                {{-- Yalnız koyu ana sayfa başlığında görünür --}}
+                <div class="dil-para" aria-label="Dil ve para birimi">
+                    <span class="secici" role="group" aria-label="Dil">
+                        <span class="sec aktif" aria-current="true">TR</span>
+                        <span class="sec" aria-disabled="true" title="Yakında">BG</span>
+                        <span class="sec" aria-disabled="true" title="Yakında">EN</span>
+                    </span>
+                    <span class="secici" role="group" aria-label="Para birimi">
+                        <span class="sec aktif" aria-current="true">₺ TRY</span>
+                        <span class="sec" aria-disabled="true" title="Yakında">€ EUR</span>
+                    </span>
+                </div>
+
                 <a href="{{ route('catalog.search') }}" class="baslik-ikon" aria-label="Ara">
                     @include('vitrin.parca.ikon', ['ad' => 'arama'])
                 </a>
@@ -120,12 +136,19 @@
                         <span class="sepet-sayi">{{ $sepetAdedi }}</span>
                     </span>
                 </a>
+
+                <a href="{{ \App\Support\Iletisim::whatsappBaglanti('Merhaba, PARLA NK mağazasında prova randevusu almak istiyorum.') ?: url('/iletisim') }}"
+                   class="randevu-dugme" target="_blank" rel="noopener">
+                    <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
+                    Mağaza Randevusu
+                </a>
             </div>
         </div>
 
         {{-- Ayrı menü şeridi: kategoriler yatay sırada, altı olanlar üzerine gelince açılır (hamburger menü de durur) --}}
         <nav class="menu-seridi" aria-label="Kategoriler">
             <ul class="kap menu-seridi-ic">
+                <li class="menu-sadece-koyu"><a href="{{ url('/') }}" @class(['secili' => request()->routeIs('home')])>Ana Sayfa</a></li>
                 @foreach ($menuKategorileri as $kat)
                     <li @class(['alti-var' => $kat->children->isNotEmpty()])>
                         <a href="{{ route('catalog.category', $kat->slug) }}">{{ $kat->name }}</a>

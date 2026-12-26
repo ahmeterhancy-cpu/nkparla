@@ -17,7 +17,7 @@ class AnasayfaTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('PARLA NK')
-            ->assertSee('Özel gününüze yakışan şıklık', false);
+            ->assertSee('anda parla.', false);
     }
 
     public function test_urun_yokken_de_acilir(): void
