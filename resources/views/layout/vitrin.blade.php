@@ -178,18 +178,18 @@
                     <p class="alt-slogan">Her Özel Anda Parla.</p>
                 </div>
 
-                <div>
-                    <h3>Koleksiyonlar</h3>
+                <details class="alt-kolon" open>
+                    <summary><h3>Koleksiyonlar</h3></summary>
                     <ul>
                         <li><a href="{{ url('/koleksiyonlar') }}">Tüm Ürünler</a></li>
                         @foreach ($menuKategorileri->take(8) as $kat)
                             <li><a href="{{ route('catalog.category', $kat->slug) }}">{{ $kat->name }}</a></li>
                         @endforeach
                     </ul>
-                </div>
+                </details>
 
-                <div>
-                    <h3>Yardım</h3>
+                <details class="alt-kolon" open>
+                    <summary><h3>Yardım</h3></summary>
                     <ul>
                         @foreach ($menuler['alt-yardim'] as $bag)
                             <li><a href="{{ $bag['adres'] }}" @if ($bag['yeni_sekme']) target="_blank" rel="noopener" @endif>{{ $bag['etiket'] }}</a></li>
@@ -200,10 +200,10 @@
                         <li><a href="{{ url('/sayfa/cerez') }}">Çerez Politikası</a></li>
                         <li><a href="{{ auth()->check() ? route('account.index') : route('login') }}">{{ auth()->check() ? 'Hesabım' : 'Giriş Yap / Üye Ol' }}</a></li>
                     </ul>
-                </div>
+                </details>
 
-                <div>
-                    <h3>İletişim</h3>
+                <details class="alt-kolon" open>
+                    <summary><h3>İletişim</h3></summary>
                     <ul class="alt-iletisim">
                         <li><address>{{ config('shop.satici.adres') }}</address></li>
                         @if (config('shop.satici.telefon'))
@@ -219,7 +219,7 @@
                             <li><a href="{{ $waAlt }}" rel="noopener noreferrer" target="_blank">WhatsApp</a></li>
                         @endif
                     </ul>
-                </div>
+                </details>
             </div>
 
             <div class="kap alt-kunye-ic">

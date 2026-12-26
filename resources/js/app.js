@@ -163,3 +163,23 @@ if (window.matchMedia('(max-width: 991px)').matches) {
 document.querySelectorAll('[data-otomatik-gonder]').forEach((alan) => {
     alan.addEventListener('change', () => alan.form?.submit());
 });
+
+/*
+ * Alt bilgi sütunları: mobilde açılır-kapanır (akordeon), masaüstünde hep açık.
+ * JS yoksa <details open> sayesinde hepsi açık kalır.
+ */
+(function () {
+    const sutunlar = document.querySelectorAll('.alt-kolon');
+    if (!sutunlar.length || !window.matchMedia) return;
+
+    const dar = window.matchMedia('(max-width: 760px)');
+    const uygula = () => sutunlar.forEach((d) => { d.open = !dar.matches; });
+
+    uygula();
+    (dar.addEventListener ? dar.addEventListener('change', uygula) : dar.addListener(uygula));
+
+    // Masaüstünde başlığa tıklamak sütunu kapatmasın
+    sutunlar.forEach((d) => d.querySelector('summary').addEventListener('click', (e) => {
+        if (!dar.matches) e.preventDefault();
+    }));
+})();

@@ -569,8 +569,31 @@ body.ana-koyu .giris-ic { max-width: 1434px; }
     .alt-koyu .alt-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
     .alt-koyu .alt-marka { grid-column: 1 / -1; }
 }
-@media (max-width: 560px) {
-    .alt-koyu .alt-izgara { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 760px) {
+    .alt-koyu .alt-izgara { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .alt-koyu .alt-ana { padding-top: 48px; }
+    .alt-koyu .alt-marka { padding-bottom: 28px; }
+}
+
+/* Sütunlar: masaüstünde sade başlık, mobilde açılır-kapanır */
+.alt-koyu .alt-kolon > summary { list-style: none; }
+.alt-koyu .alt-kolon > summary::-webkit-details-marker { display: none; }
+.alt-koyu .alt-kolon > summary h3 { margin: 0 0 22px; }
+@media (min-width: 761px) { .alt-koyu .alt-kolon > summary { cursor: default; } }
+@media (max-width: 760px) {
+    .alt-koyu .alt-kolon { border-top: 1px solid rgba(255, 255, 255, .12); }
+    .alt-koyu .alt-kolon:last-of-type { border-bottom: 1px solid rgba(255, 255, 255, .12); }
+    .alt-koyu .alt-kolon > summary {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 18px 2px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .alt-koyu .alt-kolon > summary h3 { margin: 0; }
+    .alt-koyu .alt-kolon > summary::after {
+        content: ''; flex: none; width: 9px; height: 9px; margin-right: 6px;
+        border-right: 1.5px solid #fff; border-bottom: 1.5px solid #fff;
+        transform: rotate(45deg); transition: transform .2s;
+    }
+    .alt-koyu .alt-kolon[open] > summary::after { transform: rotate(-135deg); }
+    .alt-koyu .alt-kolon > ul { padding: 0 2px 22px; }
 }
 @media (min-width: 761px) and (max-width: 1700px) { .alt-koyu .alt-odeme { margin-right: 72px; } }
