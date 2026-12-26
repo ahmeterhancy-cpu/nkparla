@@ -44,7 +44,6 @@
 
     // Giriş fotoğrafı: public/img/hero.jpg varsa kullanılır, yoksa koyu lacivert zemin.
     $girisGorsel = is_file(public_path('img/hero.jpg')) ? asset('img/hero.jpg') . '?v=' . filemtime(public_path('img/hero.jpg')) : null;
-    $girisWa = \App\Support\Iletisim::whatsappBaglanti('Merhaba, PARLA NK mağazasında prova randevusu almak istiyorum.');
 
     // Geniş afiş yalnız panelden eklenirse görünür; yedek içerik yok.
     $genisListesi = $bannerGenis->map($bannerBicim)->all();
@@ -68,8 +67,7 @@
                     </p>
                     <div class="giris-dugmeler">
                         <a class="giris-dugme giris-dugme-dolu" href="{{ url('/koleksiyonlar') }}">Koleksiyonu keşfet</a>
-                        <a class="giris-dugme giris-dugme-cizgi" href="{{ $girisWa ?: url('/iletisim') }}"
-                           @if ($girisWa) target="_blank" rel="noopener" @endif>Prova randevusu al</a>
+                        <a class="giris-dugme giris-dugme-cizgi" href="{{ route('appointment.form') }}">Prova randevusu al</a>
                     </div>
                 </div>
                 <p class="giris-not">

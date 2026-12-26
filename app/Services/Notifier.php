@@ -6,10 +6,13 @@ use App\Mail\DusukStok;
 use App\Mail\FaturaGonderimi;
 use App\Mail\OrderPlaced;
 use App\Mail\OrderShipped;
+use App\Mail\RandevuAlindi;
+use App\Mail\RandevuTalebi;
 use App\Mail\ReturnResolved;
 use App\Mail\SozlesmeBelgeleri;
 use App\Models\Order;
 use App\Models\ProductVariant;
+use App\Models\Randevu;
 use App\Models\ReturnRequest;
 use Illuminate\Mail\Mailable;
 use Illuminate\Support\Facades\Log;
@@ -121,6 +124,21 @@ class Notifier
             new DusukStok($variant),
             ['tur' => 'dusuk_stok', 'sku' => $variant->sku, 'stok' => $variant->stock],
         );
+    }
+
+    /**
+     * Yeni randevu talebi: mağazaya bildirim; müşteri e-posta bıraktıysa
+     * "talebiniz alındı" onayı. İkisi de isteğe bağlı ve birbirinden bağımsız.
+     */
+    public function appointmentRequested(Randevu $randevu): void
+    {
+        if ($alici = config('shop.siparis_bildirim_epostasi')) {
+            $this->gonder($alici, new RandevuTalebi($randevu), ['tur' => 'randevu_magaza', 'randevu' => $randevu->id]);
+        }
+
+        if ($randevu->eposta) {
+            $this->gonder($randevu->eposta, new RandevuAlindi($randevu), ['tur' => 'randevu_musteri', 'randevu' => $randevu->id]);
+        }
     }
 
     /** Fatura PDF'i müşteriye; gönderim anı kaydedilir. */

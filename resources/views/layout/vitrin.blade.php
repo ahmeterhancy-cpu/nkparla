@@ -79,6 +79,7 @@
                         @foreach ($menuler['ust-serit'] as $bag)
                             <a class="menu-ikincil" href="{{ $bag['adres'] }}" @if ($bag['yeni_sekme']) target="_blank" rel="noopener" @endif>{{ $bag['etiket'] }}</a>
                         @endforeach
+                        <a class="menu-ikincil" href="{{ route('appointment.form') }}">Mağaza Randevusu</a>
                         <a class="menu-ikincil" href="{{ auth()->check() ? route('account.favorites') : route('login') }}">Favorilerim</a>
                         @auth
                             <a class="menu-ikincil" href="{{ route('account.index') }}">Hesabım</a>
@@ -104,19 +105,6 @@
             </a>
 
             <div class="baslik-ikonlar">
-                {{-- Yalnız koyu ana sayfa başlığında görünür --}}
-                <div class="dil-para" aria-label="Dil ve para birimi">
-                    <span class="secici" role="group" aria-label="Dil">
-                        <span class="sec aktif" aria-current="true">TR</span>
-                        <span class="sec" aria-disabled="true" title="Yakında">BG</span>
-                        <span class="sec" aria-disabled="true" title="Yakında">EN</span>
-                    </span>
-                    <span class="secici" role="group" aria-label="Para birimi">
-                        <span class="sec aktif" aria-current="true">₺ TRY</span>
-                        <span class="sec" aria-disabled="true" title="Yakında">€ EUR</span>
-                    </span>
-                </div>
-
                 <a href="{{ route('catalog.search') }}" class="baslik-ikon" aria-label="Ara">
                     @include('vitrin.parca.ikon', ['ad' => 'arama'])
                 </a>
@@ -137,8 +125,7 @@
                     </span>
                 </a>
 
-                <a href="{{ \App\Support\Iletisim::whatsappBaglanti('Merhaba, PARLA NK mağazasında prova randevusu almak istiyorum.') ?: url('/iletisim') }}"
-                   class="randevu-dugme" target="_blank" rel="noopener">
+                <a href="{{ route('appointment.form') }}" class="randevu-dugme">
                     <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
                     Mağaza Randevusu
                 </a>
@@ -194,6 +181,7 @@
                         @foreach ($menuler['alt-yardim'] as $bag)
                             <li><a href="{{ $bag['adres'] }}" @if ($bag['yeni_sekme']) target="_blank" rel="noopener" @endif>{{ $bag['etiket'] }}</a></li>
                         @endforeach
+                        <li><a href="{{ route('appointment.form') }}">Mağaza Randevusu</a></li>
                         <li><a href="{{ url('/sayfa/on-bilgilendirme') }}">Ön Bilgilendirme Formu</a></li>
                         <li><a href="{{ url('/sayfa/mesafeli-satis') }}">Mesafeli Satış Sözleşmesi</a></li>
                         <li><a href="{{ url('/sayfa/kvkk') }}">KVKK Aydınlatma Metni</a></li>

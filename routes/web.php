@@ -14,6 +14,7 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\PaymentSimulationController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\RandevuController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\SitemapController;
@@ -61,6 +62,10 @@ Route::middleware('signed')->group(function () {
 Route::post('/stok-haber-ver', [StockInquiryController::class, 'store'])->name('stock.inquiry');
 
 Route::get('/iletisim', [PageController::class, 'contact'])->name('contact');
+
+Route::get('/magaza-randevusu', [RandevuController::class, 'form'])->name('appointment.form');
+Route::get('/magaza-randevusu/saatler', [RandevuController::class, 'saatler'])->middleware('throttle:60,1')->name('appointment.slots');
+Route::post('/magaza-randevusu', [RandevuController::class, 'store'])->middleware('throttle:6,1')->name('appointment.store');
 Route::get('/sayfa/{slug}', [PageController::class, 'legal'])->name('legal');
 
 Route::get('/odeme', [CheckoutController::class, 'form'])->name('checkout.form');

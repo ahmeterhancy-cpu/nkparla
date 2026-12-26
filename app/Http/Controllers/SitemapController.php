@@ -16,6 +16,7 @@ class SitemapController extends Controller
         $girdiler[] = ['loc' => url('/'), 'priority' => '1.0', 'changefreq' => 'daily'];
         $girdiler[] = ['loc' => route('collections.index'), 'priority' => '0.9', 'changefreq' => 'daily'];
         $girdiler[] = ['loc' => route('contact'), 'priority' => '0.4', 'changefreq' => 'yearly'];
+        $girdiler[] = ['loc' => route('appointment.form'), 'priority' => '0.5', 'changefreq' => 'yearly'];
 
         foreach (Collection::where('is_active', true)->get() as $koleksiyon) {
             $girdiler[] = [

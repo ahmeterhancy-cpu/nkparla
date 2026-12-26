@@ -61,6 +61,23 @@ return [
         'calisma_saatleri' => env('SHOP_CALISMA_SAATLERI', ''),
     ],
 
+    /*
+     * Magaza randevusu (prova). Saatler baslangic-bitis arasinda `aralik`
+     * dakikalik dilimlere bolunur; bir dilimde en fazla `kapasite` randevu
+     * alinir. `kapali_gunler`: 0=Pazar ... 6=Cumartesi (virgulle).
+     */
+    'randevu' => [
+        'baslangic' => env('SHOP_RANDEVU_BASLANGIC', '10:00'),
+        'bitis' => env('SHOP_RANDEVU_BITIS', '19:30'),
+        'aralik' => (int) env('SHOP_RANDEVU_ARALIK', 30),
+        'kapasite' => (int) env('SHOP_RANDEVU_KAPASITE', 2),
+        'kapali_gunler' => array_values(array_filter(
+            array_map('trim', explode(',', (string) env('SHOP_RANDEVU_KAPALI_GUNLER', ''))),
+            fn ($g) => $g !== '',
+        )),
+        'ileri_gun' => (int) env('SHOP_RANDEVU_ILERI_GUN', 60),
+    ],
+
     // Sosyal
     'sosyal' => [
         'instagram' => env('SHOP_INSTAGRAM', ''),

@@ -183,3 +183,60 @@ document.querySelectorAll('[data-otomatik-gonder]').forEach((alan) => {
         if (!dar.matches) e.preventDefault();
     }));
 })();
+
+/*
+ * Mağaza randevusu: tarih seçilince o günün boş saatlerini sunucudan getirir.
+ * JS yoksa sunucu yine de doğrular; yalnız saat listesi boş kalır.
+ */
+(function () {
+    const form = document.getElementById('randevu-form');
+    if (!form) return;
+
+    const tarih = form.querySelector('#r-tarih');
+    const saat = form.querySelector('#r-saat');
+    const bilgi = form.querySelector('#r-saat-bilgi');
+    const kapali = (tarih.dataset.kapali || '').split(',').filter(Boolean).map(Number);
+
+    const doldur = (liste, secili) => {
+        saat.innerHTML = '';
+        if (!liste.length) {
+            saat.innerHTML = '<option value="">Boş saat yok</option>';
+            return;
+        }
+        saat.insertAdjacentHTML('beforeend', '<option value="">Saat seçin</option>');
+        liste.forEach((s) => {
+            const o = document.createElement('option');
+            o.value = s; o.textContent = s; o.selected = s === secili;
+            saat.appendChild(o);
+        });
+    };
+
+    const yukle = async (secili) => {
+        bilgi.textContent = '';
+        if (!tarih.value) return;
+
+        const gun = new Date(tarih.value + 'T12:00:00').getDay();
+        if (kapali.includes(gun)) {
+            doldur([]);
+            bilgi.textContent = 'Mağaza bu gün randevu almıyor. Başka bir gün seçin.';
+            return;
+        }
+
+        saat.disabled = true;
+        try {
+            const r = await fetch(form.dataset.saatAdresi + '?tarih=' + encodeURIComponent(tarih.value), {
+                headers: { Accept: 'application/json' },
+            });
+            const veri = await r.json();
+            doldur(veri.saatler || [], secili);
+            if (!(veri.saatler || []).length) bilgi.textContent = 'Bu gün için boş saat kalmadı. Başka bir gün seçin.';
+        } catch (e) {
+            bilgi.textContent = 'Saatler yüklenemedi. Lütfen sayfayı yenileyin.';
+        } finally {
+            saat.disabled = false;
+        }
+    };
+
+    tarih.addEventListener('change', () => yukle(''));
+    if (tarih.value) yukle(saat.dataset.secili || '');
+})();
