@@ -43,7 +43,9 @@
         ])->all();
 
     // Giriş fotoğrafı: public/img/hero.jpg varsa kullanılır, yoksa koyu lacivert zemin.
-    $girisGorsel = is_file(public_path('img/hero.jpg')) ? asset('img/hero.jpg') . '?v=' . filemtime(public_path('img/hero.jpg')) : null;
+    $girisGorsel = config('shop.metinler.ana_gorsel')
+        ? asset('storage/' . config('shop.metinler.ana_gorsel'))
+        : (is_file(public_path('img/hero.jpg')) ? asset('img/hero.jpg') . '?v=' . filemtime(public_path('img/hero.jpg')) : null);
 
     // Geniş afiş yalnız panelden eklenirse görünür; yedek içerik yok.
     $genisListesi = $bannerGenis->map($bannerBicim)->all();
@@ -60,19 +62,16 @@
         <section class="giris" aria-label="Karşılama" @if ($girisGorsel) style="--giris-gorsel: url('{{ $girisGorsel }}')" @endif>
             <div class="kap giris-ic">
                 <div class="giris-metin">
-                    <h1 class="giris-baslik">Her özel<br>anda parla.<span class="giris-yildiz" aria-hidden="true">✦</span></h1>
-                    <p class="giris-alt">
-                        Takım elbise, damatlık, smokin ve 2027 mezuniyet koleksiyonu.<br>
-                        Edirne’deki üç katlı mağazamızda, size özel provayla.
-                    </p>
+                    <h1 class="giris-baslik">{{ \App\Support\Metin::br('ana_baslik') }}<span class="giris-yildiz" aria-hidden="true">✦</span></h1>
+                    <p class="giris-alt">{{ \App\Support\Metin::br('ana_alt') }}</p>
                     <div class="giris-dugmeler">
-                        <a class="giris-dugme giris-dugme-dolu" href="{{ url('/koleksiyonlar') }}">Koleksiyonu keşfet</a>
-                        <a class="giris-dugme giris-dugme-cizgi" href="{{ route('appointment.form') }}">Prova randevusu al</a>
+                        <a class="giris-dugme giris-dugme-dolu" href="{{ \App\Support\Metin::adres('ana_dugme1_adres') }}">{{ \App\Support\Metin::al('ana_dugme1_yazi') }}</a>
+                        <a class="giris-dugme giris-dugme-cizgi" href="{{ \App\Support\Metin::adres('ana_dugme2_adres') }}">{{ \App\Support\Metin::al('ana_dugme2_yazi') }}</a>
                     </div>
                 </div>
                 <p class="giris-not">
-                    <strong>3 kat</strong>
-                    Edirne’de, Osmaniye Caddesi’nde tek adres.
+                    <strong>{{ \App\Support\Metin::al('ana_not_baslik') }}</strong>
+                    {{ \App\Support\Metin::al('ana_not_metin') }}
                 </p>
             </div>
         </section>
@@ -144,7 +143,7 @@
     {{-- 2. Öne çıkanlar: kayan ürün şeridi --}}
     @php
         $oneCikanListe = $oneCikanlar->isNotEmpty() ? $oneCikanlar : $yeniUrunler;
-        $oneCikanBaslik = $oneCikanlar->isNotEmpty() ? 'Öne Çıkanlar' : 'Yeni Gelenler';
+        $oneCikanBaslik = $oneCikanlar->isNotEmpty() ? \App\Support\Metin::al('bolum_one_cikanlar') : \App\Support\Metin::al('bolum_yeni');
     @endphp
     @if ($oneCikanListe->isNotEmpty())
         <section class="kap bolum">
@@ -182,7 +181,7 @@
     @if ($oneCikanlar->isNotEmpty() && $yeniUrunler->isNotEmpty())
         <section class="kap bolum">
             <div class="bolum-basi">
-                <h2>Yeni Gelenler</h2>
+                <h2>{{ \App\Support\Metin::al('bolum_yeni') }}</h2>
                 <a href="{{ url('/koleksiyonlar?sirala=yeni') }}">Tümünü Gör</a>
             </div>
             @include('vitrin.parca.urun-serit', ['urunler' => $yeniUrunler])
@@ -192,7 +191,7 @@
     {{-- 6. Kategori kutuları --}}
     @if ($kategoriler->isNotEmpty())
         <section class="kap bolum">
-            <div class="bolum-basi"><h2>Kategoriler</h2></div>
+            <div class="bolum-basi"><h2>{{ \App\Support\Metin::al('bolum_kategoriler') }}</h2></div>
             <div class="kategori-daireler">
                 @foreach ($kategoriler as $kat)
                     <a class="kategori-daire" href="{{ route('catalog.category', $kat->slug) }}">
@@ -214,7 +213,7 @@
     @if ($indirimdekiler->isNotEmpty())
         <section class="kap bolum">
             <div class="bolum-basi">
-                <h2>Fırsat Ürünleri</h2>
+                <h2>{{ \App\Support\Metin::al('bolum_firsat') }}</h2>
                 <a href="{{ url('/koleksiyonlar?sirala=indirim') }}">Tümünü Gör</a>
             </div>
             @include('vitrin.parca.urun-serit', ['urunler' => $indirimdekiler])

@@ -29,10 +29,7 @@
                 <a class="dugme" href="{{ route('home') }}">Ana sayfaya dön</a>
             </div>
         @else
-            <p class="randevu-giris">
-                Takım elbise, damatlık ve smokin provası için size uygun günü ve saati seçin.
-                Talebinizi aldıktan sonra sizi arayıp randevuyu onaylıyoruz.
-            </p>
+            <p class="randevu-giris">{{ \App\Support\Metin::al('randevu_giris') }}</p>
 
             <form id="randevu-form" method="POST" action="{{ route('appointment.store') }}" novalidate
                   data-saat-adresi="{{ route('appointment.slots') }}">
@@ -137,9 +134,9 @@
             <p><a href="{{ $wa }}" target="_blank" rel="noopener">WhatsApp ile yazın</a></p>
         @endif
         <ul>
-            <li>Randevu ücretsizdir.</li>
-            <li>Prova sırasında ölçü alınır, beden ve kalıp önerilir.</li>
-            <li>Planınız değişirse bizi arayın, randevuyu kaydıralım.</li>
+            @foreach (\App\Support\Metin::satirlar('randevu_maddeler') as $madde)
+                <li>{{ $madde }}</li>
+            @endforeach
         </ul>
         <a class="randevu-yol" href="{{ url('/iletisim') }}">Yol tarifi ve harita</a>
     </aside>

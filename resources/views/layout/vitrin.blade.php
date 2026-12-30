@@ -79,7 +79,9 @@
                         @foreach ($menuler['ust-serit'] as $bag)
                             <a class="menu-ikincil" href="{{ $bag['adres'] }}" @if ($bag['yeni_sekme']) target="_blank" rel="noopener" @endif>{{ $bag['etiket'] }}</a>
                         @endforeach
-                        <a class="menu-ikincil" href="{{ route('about') }}">Hakkımızda</a>
+                        @foreach ($ozelSayfalar as $ozel)
+                            <a class="menu-ikincil" href="{{ $ozel->adres }}">{{ $ozel->baslik }}</a>
+                        @endforeach
                         <a class="menu-ikincil" href="{{ route('appointment.form') }}">Mağaza Randevusu</a>
                         <a class="menu-ikincil" href="{{ auth()->check() ? route('account.favorites') : route('login') }}">Favorilerim</a>
                         @auth
@@ -162,8 +164,8 @@
             <div class="kap alt-izgara">
                 <div class="alt-marka">
                     <a class="alt-marka-yazi" href="{{ url('/') }}" aria-label="{{ config('shop.ad') }} ana sayfa">NK <i>✦</i> PARLA</a>
-                    <p>Takım elbise, damatlık, okul kıyafeti ve çocuk giyimde mağazamızda deneyin ya da internetten sipariş verin; kargo ile kapınıza gelsin.</p>
-                    <p class="alt-slogan">Her Özel Anda Parla.</p>
+                    <p>{{ \App\Support\Metin::al('alt_aciklama') }}</p>
+                    <p class="alt-slogan">{{ \App\Support\Metin::al('alt_slogan') }}</p>
                 </div>
 
                 <details class="alt-kolon" open>
@@ -182,7 +184,9 @@
                         @foreach ($menuler['alt-yardim'] as $bag)
                             <li><a href="{{ $bag['adres'] }}" @if ($bag['yeni_sekme']) target="_blank" rel="noopener" @endif>{{ $bag['etiket'] }}</a></li>
                         @endforeach
-                        <li><a href="{{ route('about') }}">Hakkımızda</a></li>
+                        @foreach ($ozelSayfalar as $ozel)
+                            <li><a href="{{ $ozel->adres }}">{{ $ozel->baslik }}</a></li>
+                        @endforeach
                         <li><a href="{{ route('appointment.form') }}">Mağaza Randevusu</a></li>
                         <li><a href="{{ url('/sayfa/on-bilgilendirme') }}">Ön Bilgilendirme Formu</a></li>
                         <li><a href="{{ url('/sayfa/mesafeli-satis') }}">Mesafeli Satış Sözleşmesi</a></li>
@@ -220,7 +224,9 @@
                     &amp; <a href="https://www.amesis.com.tr/" rel="noopener" target="_blank">Amesis 360</a>
                 </span>
                 <span class="alt-odeme" aria-label="Kredi ve banka kartıyla güvenli ödeme">
-                    <b>VISA</b><b>Mastercard</b><b>TROY</b><b>PayTR</b>
+                    @foreach (\App\Support\Metin::satirlar('alt_odeme') as $rozet)
+                        <b>{{ $rozet }}</b>
+                    @endforeach
                 </span>
             </div>
         </div>

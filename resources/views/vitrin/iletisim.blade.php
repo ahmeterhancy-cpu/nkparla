@@ -22,10 +22,7 @@
 
         {{-- Sol: ulaşma yolları --}}
         <div class="iletisim-kanallar">
-            <p class="iletisim-giris">
-                Beden, stok ve teslimat sorularınız için en hızlı yanıtı
-                WhatsApp’tan alırsınız.
-            </p>
+            <p class="iletisim-giris">{{ \App\Support\Metin::al('iletisim_giris') }}</p>
 
             @if ($wa)
                 <div class="iletisim-kart">
@@ -33,7 +30,7 @@
                     <div>
                         <h2>WhatsApp</h2>
                         <p><a href="{{ $wa }}" target="_blank" rel="noopener noreferrer">{{ $waGosterim }}</a></p>
-                        <p class="iletisim-not">Mesajınıza en kısa sürede dönüş yapılır.</p>
+                        <p class="iletisim-not">{{ \App\Support\Metin::al('iletisim_whatsapp_not') }}</p>
                     </div>
                 </div>
             @endif
@@ -95,8 +92,9 @@
                 <p><a href="https://www.google.com/maps/search/?api=1&amp;query={{ rawurlencode($adres) }}" target="_blank" rel="noopener noreferrer">Yol tarifi al</a></p>
             @endif
             <ul>
-                <li>Siparişinizi mağazadan teslim alabilirsiniz</li>
-                <li>Türkiye’nin her yerine kargo</li>
+                @foreach (\App\Support\Metin::satirlar('iletisim_maddeler') as $madde)
+                    <li>{{ $madde }}</li>
+                @endforeach
                 @if ($esik > 0)
                     <li>{{ number_format($esik, 0, ',', '.') }} TL ve üzeri siparişlerde kargo ücretsiz</li>
                 @endif

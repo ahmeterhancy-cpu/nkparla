@@ -7,7 +7,6 @@ use App\Models\Setting;
 use App\Services\LegalPlaceholders;
 use BackedEnum;
 use Filament\Actions\Action;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
@@ -118,28 +117,6 @@ class SiteAyarlari extends Page
                         TextInput::make('satici_vergi_dairesi')->label('Vergi dairesi'),
                         TextInput::make('satici_vergi_no')->label('Vergi no'),
                         TextInput::make('instagram')->label('Instagram kullanıcı adı')->prefix('@'),
-                    ]),
-
-                Section::make('Hakkımızda sayfası görselleri')
-                    ->description('Hakkımızda sayfasında görünür. Boş bırakılan alan sade bir yerleşimle doldurulur; yazılar sayfanın içindedir.')
-                    ->columns(2)
-                    ->schema([
-                        FileUpload::make('hakkimizda_kapak')
-                            ->label('Kapak fotoğrafı')
-                            ->helperText('Yatay, en az 1920×1000 px. Üstüne koyu bir örtü biner; boşsa ana sayfadaki fotoğraf kullanılır.')
-                            ->disk('public')->directory('hakkimizda')->image()->maxSize(6144)
-                            ->columnSpanFull(),
-                        FileUpload::make('hakkimizda_gorsel_1')
-                            ->label('Giriş yanındaki fotoğraf')
-                            ->helperText('Dikey (4:5) güzel durur: mağaza girişi, vitrin ya da ustalık anı.')
-                            ->disk('public')->directory('hakkimizda')->image()->maxSize(6144),
-                        FileUpload::make('hakkimizda_gorsel_2')
-                            ->label('Galeri fotoğrafı 1')
-                            ->helperText('Mağaza içi, reyonlar. Yatay önerilir.')
-                            ->disk('public')->directory('hakkimizda')->image()->maxSize(6144),
-                        FileUpload::make('hakkimizda_gorsel_3')
-                            ->label('Galeri fotoğrafı 2')
-                            ->disk('public')->directory('hakkimizda')->image()->maxSize(6144),
                     ]),
             ]);
     }

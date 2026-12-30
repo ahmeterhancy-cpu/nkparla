@@ -38,6 +38,7 @@ class AppServiceProvider extends ServiceProvider
         View::composer('layout.vitrin', function ($view) {
             $view->with('sepetAdedi', app(Cart::class)->count());
             $view->with('menuKategorileri', $this->menuKategorileri());
+            $view->with('ozelSayfalar', $this->ozelSayfalar());
 
             // Panelden düzenlenen menüler (Vitrin → Menüler); boş konum varsayılana döner
             $ogeler = $this->istekBasina('menuOgeleri', fn () => MenuOgesi::where('aktif', true)->orderBy('sira')->get());
@@ -65,6 +66,32 @@ class AppServiceProvider extends ServiceProvider
      * mağaza yan sütunu. Yalnız üst seviye + doğrudan alt kategoriler.
      * İstek başına bir kez sorgulanır. Tablo henüz yoksa (ilk migrate) boş.
      */
+    /**
+     * Alt bilgi ve mobil menüde bağlantısı çıkacak kurumsal sayfalar
+     * (Hakkımızda gibi). Önbelleğe alınır; Sayfa kaydedilince tazelenir.
+     * Tablo henüz yoksa (dağıtım sırasında migrate öncesi) boş döner.
+     */
+    private function ozelSayfalar(): \Illuminate\Support\Collection
+    {
+        return $this->istekBasina('ozelSayfalar', function () {
+            try {
+                // Önbelleğe yalnız düz diziler konur: Laravel 13 önbellekten nesne açmaz
+                $satirlar = \Illuminate\Support\Facades\Cache::rememberForever(
+                    \App\Models\Sayfa::ONBELLEK,
+                    fn () => \App\Models\Sayfa::query()->yayinda()->where('footerda_goster', true)
+                        ->orderBy('sira')->get(['baslik', 'slug'])->map->only(['baslik', 'slug'])->all(),
+                );
+
+                return collect($satirlar)->map(fn (array $s) => (object) [
+                    'baslik' => $s['baslik'],
+                    'adres' => $s['slug'] === 'hakkimizda' ? route('about') : route('legal', $s['slug']),
+                ]);
+            } catch (\Throwable) {
+                return collect();
+            }
+        });
+    }
+
     private function menuKategorileri(): \Illuminate\Support\Collection
     {
         return $this->istekBasina('menuKategorileri', fn () => Category::query()

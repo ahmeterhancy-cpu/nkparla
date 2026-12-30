@@ -632,10 +632,8 @@ body.ana-koyu .giris-ic { max-width: 1434px; }
 }
 
 /* ------------------------------------------------------------------ */
-/* Hakkımızda                                                           */
+/* Kurumsal sayfalar (Hakkımızda…): kapak, metin, galeri, çağrı bandı  */
 /* ------------------------------------------------------------------ */
-
-.hk-etiket { margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #a98a55; }
 
 .hk-kapak {
     position: relative; isolation: isolate; display: flex; align-items: flex-end;
@@ -656,52 +654,37 @@ body.ana-koyu .giris-ic { max-width: 1434px; }
 }
 .hk-lead { margin: 0; max-width: 62ch; font-size: clamp(16px, 1.5vw, 20px); font-weight: 300; line-height: 1.7; color: rgba(255, 255, 255, .86); }
 
-.hk-seritler { background: #0c0c0e; color: #fff; border-top: 1px solid rgba(255, 255, 255, .1); }
-.hk-seritler-ic {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1434px;
-    padding-inline: clamp(20px, 4vw, 40px);
+
+.sayfa-govde { max-width: 1434px; padding: clamp(48px, 7vw, 96px) clamp(20px, 4vw, 40px) 0; margin-inline: auto; }
+.sayfa-yazi { max-width: 74ch; margin-inline: auto; font-size: 18px; line-height: 1.85; color: #2b2b2b; }
+.sayfa-yazi > * + * { margin-top: 1.2em; }
+.sayfa-yazi h2 {
+    margin: 2.2em 0 .5em; padding-top: 1.1em; border-top: 1px solid #e4dccb;
+    font-family: var(--font-baslik); font-weight: 500; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.15; text-transform: none; letter-spacing: 0; color: #111;
 }
-.hk-seritler-ic > div { padding: 30px 24px 30px 0; border-right: 1px solid rgba(255, 255, 255, .1); }
-.hk-seritler-ic > div + div { padding-left: 28px; }
-.hk-seritler-ic > div:last-child { border-right: 0; }
-.hk-seritler strong { display: block; font-family: var(--font-baslik); font-weight: 500; font-size: 32px; line-height: 1.1; color: #c9a978; }
-.hk-seritler span { display: block; margin-top: 6px; font-size: 14px; color: rgba(255, 255, 255, .72); }
+.sayfa-yazi h3 { margin: 1.8em 0 .4em; font-family: var(--font-baslik); font-weight: 600; font-size: 28px; line-height: 1.2; color: #111; }
+.sayfa-yazi a { color: #8a6d3b; text-decoration: underline; text-underline-offset: 3px; }
+.sayfa-yazi ul, .sayfa-yazi ol { padding-left: 0; list-style: none; counter-reset: sayfa-madde; }
+.sayfa-yazi li { position: relative; padding: .7em 0 .7em 2.6em; border-bottom: 1px solid #e4dccb; }
+.sayfa-yazi li:first-child { border-top: 1px solid #e4dccb; }
+.sayfa-yazi ul li::before { content: '✦'; position: absolute; left: .3em; top: .72em; font-size: .85em; line-height: 1.5; color: #c9a978; }
+.sayfa-yazi ol li { counter-increment: sayfa-madde; }
+.sayfa-yazi ol li::before { content: counter(sayfa-madde, decimal-leading-zero); position: absolute; left: 0; top: .6em; font-family: var(--font-baslik); font-size: 1.15em; color: #a98a55; }
+.sayfa-yazi blockquote {
+    margin: 2em 0; padding: .4em 0 .4em 1.4em; border-left: 3px solid #c9a978;
+    font-family: var(--font-baslik); font-style: italic; font-size: clamp(26px, 3vw, 38px); line-height: 1.3; color: #111;
+}
+.sayfa-yazi blockquote p { margin: 0; }
+.sayfa-yazi img, .sayfa-yazi figure img { display: block; width: 100%; height: auto; margin-block: 1.6em; }
+.sayfa-yazi figure { margin: 1.6em 0; }
+.sayfa-yazi table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.sayfa-yazi th, .sayfa-yazi td { padding: 10px 12px; border: 1px solid #e4dccb; text-align: left; }
 
-.hk-hikaye { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; padding-block: clamp(56px, 8vw, 110px); max-width: 1434px; }
-.hk-hikaye h2, .hk-yelpaze h2, .hk-cagri h2 { margin: 0 0 22px; font-family: var(--font-baslik); font-weight: 500; font-size: clamp(32px, 4vw, 52px); line-height: 1.1; text-transform: none; letter-spacing: 0; }
-.hk-hikaye-metin p:not(.hk-etiket) { margin: 0 0 18px; font-size: 17px; line-height: 1.8; color: #3a3a3a; max-width: 62ch; }
-.hk-hikaye-gorsel { position: relative; aspect-ratio: 4 / 5; background: #0c0c0e; overflow: hidden; }
-.hk-hikaye-gorsel::after { content: ''; position: absolute; inset: 14px; border: 1px solid rgba(201, 169, 120, .55); pointer-events: none; }
-.hk-hikaye-gorsel img { width: 100%; height: 100%; object-fit: cover; }
-.hk-hikaye-marka { display: grid; place-items: center; background: radial-gradient(70% 70% at 50% 40%, #1d2c4d 0%, #0b1020 75%); }
-.hk-marka { font-family: var(--font-baslik); font-weight: 500; font-size: clamp(30px, 4vw, 54px); letter-spacing: .26em; color: #fff; white-space: nowrap; }
-.hk-marka i { font-style: normal; font-size: .8em; letter-spacing: 0; color: #d9b45b; margin-inline: .12em; }
+.sayfa-galeri { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; max-width: 1434px; padding: clamp(40px, 6vw, 80px) clamp(20px, 4vw, 40px) 0; margin-inline: auto; }
+.sayfa-galeri figure { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; background: #eee; }
+.sayfa-galeri img { width: 100%; height: 100%; object-fit: cover; }
 
-.hk-yelpaze { background: #f6f2ea; padding-block: clamp(56px, 7vw, 96px); }
-.hk-yelpaze .kap { max-width: 1434px; }
-.hk-liste { list-style: none; margin: 34px 0 38px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
-.hk-liste li { display: flex; align-items: baseline; gap: 22px; padding: 22px 0; border-top: 1px solid #ddd3bf; font-size: 19px; line-height: 1.4; }
-.hk-liste li:nth-last-child(-n+2) { border-bottom: 1px solid #ddd3bf; }
-.hk-liste li:nth-child(7) { border-bottom: 1px solid #ddd3bf; }
-.hk-no { flex: none; font-family: var(--font-baslik); font-size: 26px; color: #a98a55; min-width: 34px; }
-
-.hk-galeri { display: grid; gap: 18px; padding-block: clamp(40px, 6vw, 80px) 0; max-width: 1434px; }
-.hk-galeri-1 { grid-template-columns: minmax(0, 1fr); }
-.hk-galeri-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.hk-galeri figure { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; background: #eee; }
-.hk-galeri img { width: 100%; height: 100%; object-fit: cover; }
-
-.hk-vm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; padding-block: clamp(40px, 6vw, 80px); max-width: 1434px; }
-.hk-vm article { padding: clamp(28px, 3vw, 46px); background: #0c0c0e; color: rgba(255, 255, 255, .86); }
-.hk-vm .hk-etiket { color: #c9a978; }
-.hk-vm article p:not(.hk-etiket) { margin: 0; font-family: var(--font-baslik); font-size: clamp(22px, 2.2vw, 30px); line-height: 1.4; color: #fff; }
-
-.hk-soz { padding-block: clamp(40px, 6vw, 84px); text-align: center; }
-.hk-soz .kap { max-width: 900px; }
-.hk-soz-yildiz { display: block; font-size: 30px; color: #c9a978; margin-bottom: 10px; }
-.hk-soz blockquote { margin: 0 0 20px; font-family: var(--font-baslik); font-style: italic; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.25; color: #111; }
-.hk-imza { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #a98a55; }
-
+.hk-cagri { margin-top: clamp(48px, 7vw, 96px); padding-inline: clamp(24px, 4vw, 56px); margin-inline: auto; }
 .hk-cagri {
     display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap;
     margin-bottom: 20px; padding-block: clamp(30px, 4vw, 48px); padding-inline: clamp(24px, 4vw, 56px);
@@ -723,21 +706,11 @@ body.ana-koyu .giris-ic { max-width: 1434px; }
 .hk-cagri .hk-dugme-cizgi { border-color: rgba(255, 255, 255, .8); color: #fff; }
 .hk-cagri .hk-dugme-cizgi:hover { background: #fff; color: #111; }
 
-@media (max-width: 991px) {
-    .hk-seritler-ic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .hk-seritler-ic > div { border-right: 0; padding-left: 0 !important; border-top: 1px solid rgba(255, 255, 255, .08); }
-    .hk-hikaye { grid-template-columns: minmax(0, 1fr); }
-    .hk-hikaye-gorsel { aspect-ratio: 4 / 3; order: -1; }
-}
+
 @media (max-width: 760px) {
     .hk-kapak { min-height: 560px; }
     .hk-kapak-ic { padding-top: 110px; padding-bottom: 44px; }
-    .hk-liste { grid-template-columns: minmax(0, 1fr); }
-    .hk-liste li:nth-child(7) { border-bottom: 1px solid #ddd3bf; }
-    .hk-liste li:nth-last-child(2) { border-bottom: 0; }
-    .hk-vm, .hk-galeri-2 { grid-template-columns: minmax(0, 1fr); }
+    .sayfa-yazi { font-size: 17px; }
     .hk-cagri { margin-inline: 16px; }
 }
 
-/* Hakkımızda: içerik kenarları başlıkla hizalı */
-.hk-hikaye, .hk-vm, .hk-galeri, .hk-yelpaze .kap { padding-inline: clamp(20px, 4vw, 40px); margin-inline: auto; }

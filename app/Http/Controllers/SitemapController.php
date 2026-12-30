@@ -15,7 +15,6 @@ class SitemapController extends Controller
 
         $girdiler[] = ['loc' => url('/'), 'priority' => '1.0', 'changefreq' => 'daily'];
         $girdiler[] = ['loc' => route('collections.index'), 'priority' => '0.9', 'changefreq' => 'daily'];
-        $girdiler[] = ['loc' => route('about'), 'priority' => '0.5', 'changefreq' => 'yearly'];
         $girdiler[] = ['loc' => route('contact'), 'priority' => '0.4', 'changefreq' => 'yearly'];
         $girdiler[] = ['loc' => route('appointment.form'), 'priority' => '0.5', 'changefreq' => 'yearly'];
 
@@ -34,6 +33,15 @@ class SitemapController extends Controller
                 'lastmod' => $urun->updated_at?->toAtomString(),
                 'priority' => '0.7',
                 'changefreq' => 'weekly',
+            ];
+        }
+
+        foreach (\App\Models\Sayfa::yayinda()->get() as $sayfa) {
+            $girdiler[] = [
+                'loc' => $sayfa->adres(),
+                'lastmod' => $sayfa->updated_at?->toAtomString(),
+                'priority' => '0.5',
+                'changefreq' => 'yearly',
             ];
         }
 

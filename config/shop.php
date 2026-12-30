@@ -78,18 +78,6 @@ return [
         'ileri_gun' => (int) env('SHOP_RANDEVU_ILERI_GUN', 60),
     ],
 
-    /*
-     * Hakkimizda sayfasi gorselleri. Panelde Site Ayarlari'ndan yuklenir
-     * (storage/hakkimizda/...). Bos ise kapakta public/img/hero.jpg,
-     * digerlerinde sade bir yerlesim kullanilir.
-     */
-    'hakkimizda' => [
-        'kapak' => null,
-        'gorsel_1' => null,
-        'gorsel_2' => null,
-        'gorsel_3' => null,
-    ],
-
     // Sosyal
     'sosyal' => [
         'instagram' => env('SHOP_INSTAGRAM', ''),

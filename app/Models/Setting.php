@@ -48,10 +48,38 @@ class Setting extends Model
         'satici_vergi_dairesi' => 'shop.satici.vergi_dairesi',
         'satici_vergi_no' => 'shop.satici.vergi_no',
         'bakim_modu' => 'shop.bakim_modu',
-        'hakkimizda_kapak' => 'shop.hakkimizda.kapak',
-        'hakkimizda_gorsel_1' => 'shop.hakkimizda.gorsel_1',
-        'hakkimizda_gorsel_2' => 'shop.hakkimizda.gorsel_2',
-        'hakkimizda_gorsel_3' => 'shop.hakkimizda.gorsel_3',
+
+        // Sayfa metinleri (Vitrin → Sayfa Metinleri). Boş = config/metinler.php varsayılanı.
+        'ana_baslik' => 'shop.metinler.ana_baslik',
+        'ana_alt' => 'shop.metinler.ana_alt',
+        'ana_dugme1_yazi' => 'shop.metinler.ana_dugme1_yazi',
+        'ana_dugme1_adres' => 'shop.metinler.ana_dugme1_adres',
+        'ana_dugme2_yazi' => 'shop.metinler.ana_dugme2_yazi',
+        'ana_dugme2_adres' => 'shop.metinler.ana_dugme2_adres',
+        'ana_not_baslik' => 'shop.metinler.ana_not_baslik',
+        'ana_not_metin' => 'shop.metinler.ana_not_metin',
+        'ana_gorsel' => 'shop.metinler.ana_gorsel',
+        'bolum_one_cikanlar' => 'shop.metinler.bolum_one_cikanlar',
+        'bolum_yeni' => 'shop.metinler.bolum_yeni',
+        'bolum_firsat' => 'shop.metinler.bolum_firsat',
+        'bolum_kategoriler' => 'shop.metinler.bolum_kategoriler',
+        'randevu_giris' => 'shop.metinler.randevu_giris',
+        'randevu_maddeler' => 'shop.metinler.randevu_maddeler',
+        'iletisim_giris' => 'shop.metinler.iletisim_giris',
+        'iletisim_whatsapp_not' => 'shop.metinler.iletisim_whatsapp_not',
+        'iletisim_maddeler' => 'shop.metinler.iletisim_maddeler',
+        'iletisim_calisma_saatleri' => 'shop.iletisim.calisma_saatleri',
+        'alt_aciklama' => 'shop.metinler.alt_aciklama',
+        'alt_slogan' => 'shop.metinler.alt_slogan',
+        'alt_odeme' => 'shop.metinler.alt_odeme',
+
+        // Randevu kuralları
+        'randevu_baslangic' => 'shop.randevu.baslangic',
+        'randevu_bitis' => 'shop.randevu.bitis',
+        'randevu_aralik' => 'shop.randevu.aralik',
+        'randevu_kapasite' => 'shop.randevu.kapasite',
+        'randevu_ileri_gun' => 'shop.randevu.ileri_gun',
+        'randevu_kapali_gunler' => 'shop.randevu.kapali_gunler',
     ];
 
     /** Sayısal olması gereken ayarlar — config'e doğru türde girsin. */
@@ -60,6 +88,10 @@ class Setting extends Model
         'kargo_ucretsiz_esigi' => 'float',
         'dusuk_stok_esigi' => 'int',
         'bakim_modu' => 'bool',
+        'randevu_aralik' => 'int',
+        'randevu_kapasite' => 'int',
+        'randevu_ileri_gun' => 'int',
+        'randevu_kapali_gunler' => 'liste',
     ];
 
     /** @return array<string, string|null> */
@@ -90,7 +122,17 @@ class Setting extends Model
                 $deger = $deger ? '1' : '0';
             }
 
+            // Liste alanları (kapalı günler) virgüllü metin olarak saklanır
+            if (is_array($deger)) {
+                $deger = implode(',', array_filter(array_map('strval', $deger), fn ($d) => $d !== ''));
+            }
+
             static::updateOrCreate(['key' => $anahtar], ['value' => $deger === null ? null : (string) $deger]);
+
+            // Metin alanı boşaltıldı: aynı istekte eski değer config'te kalmasın, varsayılana dönsün
+            if (blank($deger) && str_starts_with(self::HARITA[$anahtar], 'shop.metinler.')) {
+                config([self::HARITA[$anahtar] => null]);
+            }
         }
 
         Cache::forget(self::ONBELLEK);
@@ -101,7 +143,12 @@ class Setting extends Model
     public static function configeBindir(): void
     {
         foreach (static::tumu() as $anahtar => $deger) {
-            if (! isset(self::HARITA[$anahtar]) || $deger === null || $deger === '') {
+            if (! isset(self::HARITA[$anahtar]) || $deger === null) {
+                continue;
+            }
+
+            // Boş değer .env/varsayılanı ezmez; yalnız "hiçbir gün kapalı değil" (liste) bilinçli bir seçimdir
+            if ($deger === '' && (self::SAYISAL[$anahtar] ?? null) !== 'liste') {
                 continue;
             }
 
@@ -109,6 +156,7 @@ class Setting extends Model
                 'float' => (float) $deger,
                 'int' => (int) $deger,
                 'bool' => $deger === '1',
+                'liste' => array_values(array_filter(array_map('trim', explode(',', (string) $deger)), fn ($d) => $d !== '')),
                 default => $deger,
             };
 
