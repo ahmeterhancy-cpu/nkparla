@@ -38,6 +38,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // bu grubun dışında olduğu için perde açıkken de ödeme işlenir.
         $middleware->appendToGroup('web', BakimPerdesi::class);
 
+        // Ödemeyi yarıda bırakıp dönen müşterinin rezervini hemen serbest bırakır
+        $middleware->appendToGroup('web', \App\Http\Middleware\YarimOdemeyiBirak::class);
+
         // Oturum katmanı PayTR yollarına zaten uygulanmıyor; yine de CSRF
         // listesinden düşürülür ki ileride biri bu rotaları `web` grubuna
         // taşırsa istek sessizce 419'a düşmesin.

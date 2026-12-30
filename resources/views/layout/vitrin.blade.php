@@ -79,6 +79,7 @@
                         @foreach ($menuler['ust-serit'] as $bag)
                             <a class="menu-ikincil" href="{{ $bag['adres'] }}" @if ($bag['yeni_sekme']) target="_blank" rel="noopener" @endif>{{ $bag['etiket'] }}</a>
                         @endforeach
+                        <a class="menu-ikincil" href="{{ route('about') }}">Hakkımızda</a>
                         <a class="menu-ikincil" href="{{ route('appointment.form') }}">Mağaza Randevusu</a>
                         <a class="menu-ikincil" href="{{ auth()->check() ? route('account.favorites') : route('login') }}">Favorilerim</a>
                         @auth
@@ -148,6 +149,7 @@
                         @endif
                     </li>
                 @endforeach
+                <li><a href="{{ route('about') }}" @class(['secili' => request()->routeIs('about')])>Hakkımızda</a></li>
             </ul>
         </nav>
     </header>
@@ -181,6 +183,7 @@
                         @foreach ($menuler['alt-yardim'] as $bag)
                             <li><a href="{{ $bag['adres'] }}" @if ($bag['yeni_sekme']) target="_blank" rel="noopener" @endif>{{ $bag['etiket'] }}</a></li>
                         @endforeach
+                        <li><a href="{{ route('about') }}">Hakkımızda</a></li>
                         <li><a href="{{ route('appointment.form') }}">Mağaza Randevusu</a></li>
                         <li><a href="{{ url('/sayfa/on-bilgilendirme') }}">Ön Bilgilendirme Formu</a></li>
                         <li><a href="{{ url('/sayfa/mesafeli-satis') }}">Mesafeli Satış Sözleşmesi</a></li>

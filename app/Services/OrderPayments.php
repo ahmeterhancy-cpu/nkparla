@@ -98,6 +98,11 @@ class OrderPayments
 
         $this->stock->release($order->fresh('items'));
 
+        // Zamanlanmış temizlik siparişi zaten iptal edip kuponu geri vermiş olabilir
+        if ($order->status !== 'cancelled') {
+            app(YarimOdemeler::class)->kuponHakkiniGeriVer($order);
+        }
+
         $order->forceFill([
             'payment_status' => 'failed',
             'status' => 'cancelled',

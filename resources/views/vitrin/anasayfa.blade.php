@@ -72,7 +72,7 @@
                 </div>
                 <p class="giris-not">
                     <strong>3 kat</strong>
-                    Edirne’de, Saraçlar Caddesi’nde tek adres.
+                    Edirne’de, Osmaniye Caddesi’nde tek adres.
                 </p>
             </div>
         </section>

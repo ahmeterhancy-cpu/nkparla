@@ -19,6 +19,11 @@ class PageController extends Controller
         return view('vitrin.sayfa', compact('belge'));
     }
 
+    public function about()
+    {
+        return view('vitrin.hakkimizda');
+    }
+
     public function contact()
     {
         return view('vitrin.iletisim');

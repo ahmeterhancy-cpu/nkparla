@@ -61,6 +61,7 @@ Route::middleware('signed')->group(function () {
 
 Route::post('/stok-haber-ver', [StockInquiryController::class, 'store'])->name('stock.inquiry');
 
+Route::get('/hakkimizda', [PageController::class, 'about'])->name('about');
 Route::get('/iletisim', [PageController::class, 'contact'])->name('contact');
 
 Route::get('/magaza-randevusu', [RandevuController::class, 'form'])->name('appointment.form');

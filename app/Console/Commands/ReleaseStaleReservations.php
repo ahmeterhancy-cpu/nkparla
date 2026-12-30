@@ -3,7 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\Order;
-use App\Services\OrderStock;
+use App\Services\YarimOdemeler;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 
@@ -24,11 +24,11 @@ use Illuminate\Support\Facades\Log;
  */
 class ReleaseStaleReservations extends Command
 {
-    protected $signature = 'parla:rezerv-temizle {--dakika=90 : Bu kadar dakikadan eski bekleyen ödemeler}';
+    protected $signature = 'parla:rezerv-temizle {--dakika=45 : Bu kadar dakikadan eski bekleyen ödemeler}';
 
     protected $description = 'Ödemesi yarıda kalan siparişlerin stok rezervini serbest bırakır';
 
-    public function handle(OrderStock $stock): int
+    public function handle(YarimOdemeler $yarim): int
     {
         $dakika = max(45, (int) $this->option('dakika'));
 
@@ -40,13 +40,7 @@ class ReleaseStaleReservations extends Command
             ->get();
 
         foreach ($siparisler as $order) {
-            $stock->release($order);
-
-            $order->forceFill([
-                'status' => 'cancelled',
-                'admin_note' => trim(($order->admin_note ?? '')
-                    ."\nÖdeme {$dakika} dk içinde tamamlanmadı; rezerv otomatik bırakıldı."),
-            ])->save();
+            $yarim->birak($order, "Ödeme {$dakika} dk içinde tamamlanmadı; rezerv otomatik bırakıldı.");
 
             Log::info('Takılı rezerv bırakıldı', ['siparis' => $order->number]);
         }

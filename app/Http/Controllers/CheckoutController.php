@@ -10,6 +10,7 @@ use App\Services\Cart;
 use App\Services\Checkout;
 use App\Services\OrderStock;
 use App\Services\Payments\PayTrGateway;
+use App\Services\YarimOdemeler;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\URL;
 use RuntimeException;
@@ -164,6 +165,13 @@ class CheckoutController extends Controller
             );
         }
 
+        /*
+         * Aynı müşterinin önceki yarım ödemesi rezervde duruyorsa serbest
+         * bırakılır; yoksa yeni sipariş, kendi eski rezervi yüzünden
+         * stok yetersiz hatası alırdı.
+         */
+        app(YarimOdemeler::class)->musteriDondu($request->user(), 0);
+
         try {
             $order = $checkout->place(
                 customer: ['name' => $veri['ad'], 'email' => $veri['eposta'], 'phone' => $veri['telefon']],
@@ -181,6 +189,9 @@ class CheckoutController extends Controller
         }
 
         $cart->clear();
+
+        // Müşteri ödemeyi yarıda bırakırsa dönüşünde bu sipariş tanınsın
+        app(YarimOdemeler::class)->kaydet($order);
 
         return $this->odemeyeDevret($order, $paytr, $stock);
     }

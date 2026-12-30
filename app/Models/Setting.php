@@ -48,6 +48,10 @@ class Setting extends Model
         'satici_vergi_dairesi' => 'shop.satici.vergi_dairesi',
         'satici_vergi_no' => 'shop.satici.vergi_no',
         'bakim_modu' => 'shop.bakim_modu',
+        'hakkimizda_kapak' => 'shop.hakkimizda.kapak',
+        'hakkimizda_gorsel_1' => 'shop.hakkimizda.gorsel_1',
+        'hakkimizda_gorsel_2' => 'shop.hakkimizda.gorsel_2',
+        'hakkimizda_gorsel_3' => 'shop.hakkimizda.gorsel_3',
     ];
 
     /** Sayısal olması gereken ayarlar — config'e doğru türde girsin. */
