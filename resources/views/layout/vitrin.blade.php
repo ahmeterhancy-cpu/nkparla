@@ -149,7 +149,6 @@
                         @endif
                     </li>
                 @endforeach
-                <li><a href="{{ route('about') }}" @class(['secili' => request()->routeIs('about')])>Hakkımızda</a></li>
             </ul>
         </nav>
     </header>
