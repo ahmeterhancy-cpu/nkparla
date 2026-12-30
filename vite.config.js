@@ -16,8 +16,9 @@ export default defineConfig({
              * el yazisi "Summer Sale" satirinin markaya uyarlanmis hali).
              */
             fonts: [
-                bunny('Poppins', { weights: [300, 400, 500, 600, 700] }),
-                bunny('Cormorant Garamond', { weights: [500, 600], styles: ['normal'] }),
+                bunny('Poppins', { weights: [300, 400, 500, 600, 700], subsets: ['latin', 'latin-ext'] }),
+                // latin-ext: Türkçe ş, ğ, İ harfleri bu alt kümede; olmazsa sistem yazısına düşüp kalın görünür
+                bunny('Cormorant Garamond', { weights: [500, 600], styles: ['normal', 'italic'], subsets: ['latin', 'latin-ext'] }),
             ],
         }),
     ],

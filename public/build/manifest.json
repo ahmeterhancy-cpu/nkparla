@@ -1,11 +1,51 @@
 {
+  "_cormorant-garamond-500-italic-7HhluNuV.woff2": {
+    "file": "assets/cormorant-garamond-500-italic-7HhluNuV.woff2",
+    "src": "_cormorant-garamond-500-italic-7HhluNuV.woff2"
+  },
+  "_cormorant-garamond-500-italic-CalKM9tT.woff": {
+    "file": "assets/cormorant-garamond-500-italic-CalKM9tT.woff",
+    "src": "_cormorant-garamond-500-italic-CalKM9tT.woff"
+  },
+  "_cormorant-garamond-500-italic-DhNIfkTX.woff": {
+    "file": "assets/cormorant-garamond-500-italic-DhNIfkTX.woff",
+    "src": "_cormorant-garamond-500-italic-DhNIfkTX.woff"
+  },
+  "_cormorant-garamond-500-italic-oH98wB3d.woff2": {
+    "file": "assets/cormorant-garamond-500-italic-oH98wB3d.woff2",
+    "src": "_cormorant-garamond-500-italic-oH98wB3d.woff2"
+  },
   "_cormorant-garamond-500-normal-BsRWmXhO.woff2": {
     "file": "assets/cormorant-garamond-500-normal-BsRWmXhO.woff2",
     "src": "_cormorant-garamond-500-normal-BsRWmXhO.woff2"
   },
+  "_cormorant-garamond-500-normal-CsR3HZSk.woff2": {
+    "file": "assets/cormorant-garamond-500-normal-CsR3HZSk.woff2",
+    "src": "_cormorant-garamond-500-normal-CsR3HZSk.woff2"
+  },
+  "_cormorant-garamond-500-normal-DYeaGGzO.woff": {
+    "file": "assets/cormorant-garamond-500-normal-DYeaGGzO.woff",
+    "src": "_cormorant-garamond-500-normal-DYeaGGzO.woff"
+  },
   "_cormorant-garamond-500-normal-zIXX3Q-H.woff": {
     "file": "assets/cormorant-garamond-500-normal-zIXX3Q-H.woff",
     "src": "_cormorant-garamond-500-normal-zIXX3Q-H.woff"
+  },
+  "_cormorant-garamond-600-italic-B6smNtjG.woff2": {
+    "file": "assets/cormorant-garamond-600-italic-B6smNtjG.woff2",
+    "src": "_cormorant-garamond-600-italic-B6smNtjG.woff2"
+  },
+  "_cormorant-garamond-600-italic-BcJbkSJ4.woff": {
+    "file": "assets/cormorant-garamond-600-italic-BcJbkSJ4.woff",
+    "src": "_cormorant-garamond-600-italic-BcJbkSJ4.woff"
+  },
+  "_cormorant-garamond-600-italic-CcucBqPp.woff": {
+    "file": "assets/cormorant-garamond-600-italic-CcucBqPp.woff",
+    "src": "_cormorant-garamond-600-italic-CcucBqPp.woff"
+  },
+  "_cormorant-garamond-600-italic-D7csI5XT.woff2": {
+    "file": "assets/cormorant-garamond-600-italic-D7csI5XT.woff2",
+    "src": "_cormorant-garamond-600-italic-D7csI5XT.woff2"
   },
   "_cormorant-garamond-600-normal-2CBVLo0M.woff": {
     "file": "assets/cormorant-garamond-600-normal-2CBVLo0M.woff",
@@ -15,9 +55,21 @@
     "file": "assets/cormorant-garamond-600-normal-Co1r35X9.woff2",
     "src": "_cormorant-garamond-600-normal-Co1r35X9.woff2"
   },
-  "_fonts-veP8uCSU.css": {
-    "file": "assets/fonts-veP8uCSU.css",
-    "src": "_fonts-veP8uCSU.css"
+  "_cormorant-garamond-600-normal-Dbp57tU8.woff2": {
+    "file": "assets/cormorant-garamond-600-normal-Dbp57tU8.woff2",
+    "src": "_cormorant-garamond-600-normal-Dbp57tU8.woff2"
+  },
+  "_cormorant-garamond-600-normal-Dk3-quAP.woff": {
+    "file": "assets/cormorant-garamond-600-normal-Dk3-quAP.woff",
+    "src": "_cormorant-garamond-600-normal-Dk3-quAP.woff"
+  },
+  "_fonts-C8iEshqo.css": {
+    "file": "assets/fonts-C8iEshqo.css",
+    "src": "_fonts-C8iEshqo.css"
+  },
+  "_poppins-300-normal-Cirz0Guu.woff2": {
+    "file": "assets/poppins-300-normal-Cirz0Guu.woff2",
+    "src": "_poppins-300-normal-Cirz0Guu.woff2"
   },
   "_poppins-300-normal-DCNuMXUj.woff": {
     "file": "assets/poppins-300-normal-DCNuMXUj.woff",
@@ -27,9 +79,21 @@
     "file": "assets/poppins-300-normal-Dku2WoCh.woff2",
     "src": "_poppins-300-normal-Dku2WoCh.woff2"
   },
+  "_poppins-300-normal-nf6F73WS.woff": {
+    "file": "assets/poppins-300-normal-nf6F73WS.woff",
+    "src": "_poppins-300-normal-nf6F73WS.woff"
+  },
   "_poppins-400-normal-BOb3E3N0.woff": {
     "file": "assets/poppins-400-normal-BOb3E3N0.woff",
     "src": "_poppins-400-normal-BOb3E3N0.woff"
+  },
+  "_poppins-400-normal-DaBSavcJ.woff": {
+    "file": "assets/poppins-400-normal-DaBSavcJ.woff",
+    "src": "_poppins-400-normal-DaBSavcJ.woff"
+  },
+  "_poppins-400-normal-by3JarPu.woff2": {
+    "file": "assets/poppins-400-normal-by3JarPu.woff2",
+    "src": "_poppins-400-normal-by3JarPu.woff2"
   },
   "_poppins-400-normal-cpxAROuN.woff2": {
     "file": "assets/poppins-400-normal-cpxAROuN.woff2",
@@ -39,6 +103,14 @@
     "file": "assets/poppins-500-normal-C8OXljZJ.woff2",
     "src": "_poppins-500-normal-C8OXljZJ.woff2"
   },
+  "_poppins-500-normal-CK-6C4Hw.woff2": {
+    "file": "assets/poppins-500-normal-CK-6C4Hw.woff2",
+    "src": "_poppins-500-normal-CK-6C4Hw.woff2"
+  },
+  "_poppins-500-normal-CgAe2rWW.woff": {
+    "file": "assets/poppins-500-normal-CgAe2rWW.woff",
+    "src": "_poppins-500-normal-CgAe2rWW.woff"
+  },
   "_poppins-500-normal-DGXqpDMm.woff": {
     "file": "assets/poppins-500-normal-DGXqpDMm.woff",
     "src": "_poppins-500-normal-DGXqpDMm.woff"
@@ -46,6 +118,14 @@
   "_poppins-600-normal-BJdTmd5m.woff": {
     "file": "assets/poppins-600-normal-BJdTmd5m.woff",
     "src": "_poppins-600-normal-BJdTmd5m.woff"
+  },
+  "_poppins-600-normal-CAhIAdZj.woff2": {
+    "file": "assets/poppins-600-normal-CAhIAdZj.woff2",
+    "src": "_poppins-600-normal-CAhIAdZj.woff2"
+  },
+  "_poppins-600-normal-Df5ffKXP.woff": {
+    "file": "assets/poppins-600-normal-Df5ffKXP.woff",
+    "src": "_poppins-600-normal-Df5ffKXP.woff"
   },
   "_poppins-600-normal-zEkxB9Mr.woff2": {
     "file": "assets/poppins-600-normal-zEkxB9Mr.woff2",
@@ -55,9 +135,17 @@
     "file": "assets/poppins-700-normal-BVuQR_eA.woff",
     "src": "_poppins-700-normal-BVuQR_eA.woff"
   },
+  "_poppins-700-normal-DctTR6Tg.woff": {
+    "file": "assets/poppins-700-normal-DctTR6Tg.woff",
+    "src": "_poppins-700-normal-DctTR6Tg.woff"
+  },
   "_poppins-700-normal-Qrb0O0WB.woff2": {
     "file": "assets/poppins-700-normal-Qrb0O0WB.woff2",
     "src": "_poppins-700-normal-Qrb0O0WB.woff2"
+  },
+  "_poppins-700-normal-cby-RkWa.woff2": {
+    "file": "assets/poppins-700-normal-cby-RkWa.woff2",
+    "src": "_poppins-700-normal-cby-RkWa.woff2"
   },
   "resources/css/app.css": {
     "file": "assets/app-COcQRKCp.css",
