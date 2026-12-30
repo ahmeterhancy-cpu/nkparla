@@ -465,7 +465,7 @@ body.ana-koyu .marka-yazi {
 }
 body.ana-koyu .marka-yazi i { font-style: normal; color: #d9b45b; font-size: .8em; letter-spacing: 0; margin-inline: .12em; }
 body.ana-koyu .baslik-ikonlar { grid-column: auto; gap: 18px; margin-left: auto; }
-body.ana-koyu .baslik-ikon, body.ana-koyu .mobil-menu summary { color: #fff; }
+body.ana-koyu .baslik-ikon, body.ana-koyu .mobil-menu > summary { color: #fff; }
 body.ana-koyu .baslik-ikon:hover { color: #fff; opacity: .7; }
 body.ana-koyu .sepet-sayi { background: #c9a978; color: #14100a; }
 body.ana-koyu .mobil-menu { order: -1; }
@@ -500,7 +500,7 @@ body.ana-koyu .giris-ic { max-width: 1434px; }
     body.ana-koyu .baslik-logo { justify-self: center; }
     body.ana-koyu .marka-yazi { font-size: 24px; }
     body.ana-koyu .randevu-dugme { display: none; }
-    body.ana-koyu .mobil-menu summary .ikon { color: #fff; }
+    body.ana-koyu .mobil-menu > summary .ikon { color: #fff; }
 }
 
 /* WhatsApp düğmesi sağ alttaki notun üstüne binmesin */
